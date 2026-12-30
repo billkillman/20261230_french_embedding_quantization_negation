@@ -1,0 +1,385 @@
+{
+ "primary_metric": "flip_rate",
+ "direction": "min",
+ "metric_labels": {
+  "flip_rate": "taux d'inversion (triplets)",
+  "flip_rate_negation": "taux d'inversion (négation)",
+  "flip_rate_control": "taux d'inversion (témoin grossier)",
+  "flip_rate_pairs": "taux d'inversion (paires à seuil)",
+  "triplet_accuracy": "exactitude des triplets",
+  "ndcg_at_10": "nDCG@10",
+  "ndcg_retention": "rétention du nDCG@10",
+  "storage_ratio": "taille relative au float32"
+ },
+ "dataset": {
+  "name": "facebook/xnli (triplets) + google-research-datasets/paws-x + mteb/SyntecRetrieval",
+  "config": "fr",
+  "split": "test",
+  "n_examples": 300
+ },
+ "approaches": [
+  {
+   "name": "Solon float32",
+   "role": "reference",
+   "metrics": {
+    "triplet_accuracy": 0.8733333333333333,
+    "ndcg_at_10": 0.8696664673872364,
+    "storage_ratio": 1.0,
+    "flip_rate": 0.0,
+    "flip_rate_negation": null,
+    "flip_rate_control": null,
+    "flip_rate_pairs": null,
+    "ndcg_retention": null
+   },
+   "ci95": {
+    "triplet_accuracy": [
+     0.8333333333333334,
+     0.91
+    ],
+    "ndcg_at_10": [
+     0.8229165311964111,
+     0.9121599739227731
+    ],
+    "flip_rate": [
+     0.0,
+     0.0
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.15,
+    "p95": 0.21,
+    "n": 50.0
+   },
+   "notes": "Pleine précision, cosinus ; décisions de référence ; flip_rate = bruit numérique (ré-encodage des triplets par lots d'une autre taille). Encodage 147.6 ms/texte, 512 jetons max ; 200 paires, 100 requêtes, 90 passages ; données b98ba1a486442826."
+  },
+  {
+   "name": "int8",
+   "role": "new",
+   "metrics": {
+    "triplet_accuracy": 0.8733333333333333,
+    "ndcg_at_10": 0.8696664673872364,
+    "storage_ratio": 0.25,
+    "flip_rate": 0.0,
+    "flip_rate_negation": 0.0,
+    "flip_rate_control": 0.0,
+    "flip_rate_pairs": 0.0,
+    "ndcg_retention": 1.0
+   },
+   "ci95": {
+    "triplet_accuracy": [
+     0.8333333333333334,
+     0.91
+    ],
+    "ndcg_at_10": [
+     0.8229165311964111,
+     0.9121599739227731
+    ],
+    "flip_rate": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_negation": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_control": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_pairs": [
+     0.0,
+     0.0
+    ],
+    "ndcg_retention": [
+     1.0,
+     1.0
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.17,
+    "p95": 0.19,
+    "n": 50.0
+   },
+   "notes": "Quantification scalaire 8 bits par dimension (P99,9). Encodage 147.6 ms/texte, 512 jetons max ; 200 paires, 100 requêtes, 90 passages ; données b98ba1a486442826."
+  },
+  {
+   "name": "int4",
+   "role": "new",
+   "metrics": {
+    "triplet_accuracy": 0.8533333333333334,
+    "ndcg_at_10": 0.8703547751392926,
+    "storage_ratio": 0.125,
+    "flip_rate": 0.02,
+    "flip_rate_negation": 0.02912621359223301,
+    "flip_rate_control": 0.0,
+    "flip_rate_pairs": 0.01,
+    "ndcg_retention": 1.0007914617590397
+   },
+   "ci95": {
+    "triplet_accuracy": [
+     0.81,
+     0.89
+    ],
+    "ndcg_at_10": [
+     0.8228560739402113,
+     0.9089369180539251
+    ],
+    "flip_rate": [
+     0.006666666666666667,
+     0.03666666666666667
+    ],
+    "flip_rate_negation": [
+     0.0,
+     0.06796116504854369
+    ],
+    "flip_rate_control": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_pairs": [
+     0.0,
+     0.025
+    ],
+    "ndcg_retention": [
+     0.9749352749042957,
+     1.031565277603424
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.17,
+    "p95": 0.18,
+    "n": 50.0
+   },
+   "notes": "Quantification scalaire 4 bits par dimension (P99,9). Encodage 147.6 ms/texte, 512 jetons max ; 200 paires, 100 requêtes, 90 passages ; données b98ba1a486442826."
+  },
+  {
+   "name": "binaire 1 bit",
+   "role": "new",
+   "metrics": {
+    "triplet_accuracy": 0.8533333333333334,
+    "ndcg_at_10": 0.8563837153208067,
+    "storage_ratio": 0.03125,
+    "flip_rate": 0.04,
+    "flip_rate_negation": 0.02912621359223301,
+    "flip_rate_control": 0.0,
+    "flip_rate_pairs": 0.075,
+    "ndcg_retention": 0.9847266135184728
+   },
+   "ci95": {
+    "triplet_accuracy": [
+     0.81,
+     0.89
+    ],
+    "ndcg_at_10": [
+     0.8030066238150501,
+     0.9036333389422544
+    ],
+    "flip_rate": [
+     0.016666666666666666,
+     0.06333333333333334
+    ],
+    "flip_rate_negation": [
+     0.0,
+     0.06796116504854369
+    ],
+    "flip_rate_control": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_pairs": [
+     0.04,
+     0.11
+    ],
+    "ndcg_retention": [
+     0.9583604058865084,
+     1.0145443507010277
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.64,
+    "p95": 0.66,
+    "n": 50.0
+   },
+   "notes": "Signe de chaque coordonnée ; similarité de Hamming ; égalité = « non plus proche ». Encodage 147.6 ms/texte, 512 jetons max ; 200 paires, 100 requêtes, 90 passages ; données b98ba1a486442826."
+  },
+  {
+   "name": "binaire + reclassement int8 (top 20)",
+   "role": "new",
+   "metrics": {
+    "triplet_accuracy": 0.8733333333333333,
+    "ndcg_at_10": 0.8666561674305966,
+    "storage_ratio": 0.28125,
+    "flip_rate": 0.0,
+    "flip_rate_negation": 0.0,
+    "flip_rate_control": 0.0,
+    "flip_rate_pairs": 0.0,
+    "ndcg_retention": 0.9965385580914903
+   },
+   "ci95": {
+    "triplet_accuracy": [
+     0.8333333333333334,
+     0.91
+    ],
+    "ndcg_at_10": [
+     0.8170539673745769,
+     0.9121599739227731
+    ],
+    "flip_rate": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_negation": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_control": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_pairs": [
+     0.0,
+     0.0
+    ],
+    "ndcg_retention": [
+     0.9890668204144415,
+     1.0
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.68,
+    "p95": 0.7,
+    "n": 50.0
+   },
+   "notes": "Recherche binaire puis reclassement int8 ; triplets et paires décidés en int8 (2 candidats). Encodage 147.6 ms/texte, 512 jetons max ; 200 paires, 100 requêtes, 90 passages ; données b98ba1a486442826."
+  },
+  {
+   "name": "troncature 512",
+   "role": "new",
+   "metrics": {
+    "triplet_accuracy": 0.87,
+    "ndcg_at_10": 0.8470341814467708,
+    "storage_ratio": 0.5,
+    "flip_rate": 0.03,
+    "flip_rate_negation": 0.038834951456310676,
+    "flip_rate_control": 0.0,
+    "flip_rate_pairs": 0.02,
+    "ndcg_retention": 0.9739759013493294
+   },
+   "ci95": {
+    "triplet_accuracy": [
+     0.83,
+     0.9066666666666666
+    ],
+    "ndcg_at_10": [
+     0.7951040662641151,
+     0.8931243636039814
+    ],
+    "flip_rate": [
+     0.013333333333333334,
+     0.05
+    ],
+    "flip_rate_negation": [
+     0.009708737864077669,
+     0.07766990291262135
+    ],
+    "flip_rate_control": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_pairs": [
+     0.005,
+     0.04
+    ],
+    "ndcg_retention": [
+     0.9417233746445387,
+     1.0028176350266365
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.14,
+    "p95": 0.15,
+    "n": 50.0
+   },
+   "notes": "Premières dimensions conservées, renormalisées (modèle non Matryoshka). Encodage 147.6 ms/texte, 512 jetons max ; 200 paires, 100 requêtes, 90 passages ; données b98ba1a486442826."
+  },
+  {
+   "name": "troncature 256",
+   "role": "new",
+   "metrics": {
+    "triplet_accuracy": 0.86,
+    "ndcg_at_10": 0.8051146955274711,
+    "storage_ratio": 0.25,
+    "flip_rate": 0.05333333333333334,
+    "flip_rate_negation": 0.07766990291262135,
+    "flip_rate_control": 0.0,
+    "flip_rate_pairs": 0.04,
+    "ndcg_retention": 0.9257741050385672
+   },
+   "ci95": {
+    "triplet_accuracy": [
+     0.82,
+     0.9
+    ],
+    "ndcg_at_10": [
+     0.7496560743788149,
+     0.8553499065105424
+    ],
+    "flip_rate": [
+     0.03,
+     0.08333333333333333
+    ],
+    "flip_rate_negation": [
+     0.02912621359223301,
+     0.1262135922330097
+    ],
+    "flip_rate_control": [
+     0.0,
+     0.0
+    ],
+    "flip_rate_pairs": [
+     0.015,
+     0.07
+    ],
+    "ndcg_retention": [
+     0.8886420421375164,
+     0.9646533041243537
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.14,
+    "p95": 0.15,
+    "n": 50.0
+   },
+   "notes": "Premières dimensions conservées, renormalisées (modèle non Matryoshka). Encodage 147.6 ms/texte, 512 jetons max ; 200 paires, 100 requêtes, 90 passages ; données b98ba1a486442826."
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-12-30T02:47:37+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.16.0+cpu",
+   "transformers": "5.27.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.10.0",
+   "numpy": "2.6.0",
+   "pandas": "3.1.2",
+   "openai": "3.76.1",
+   "xgboost": "3.5.0"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
